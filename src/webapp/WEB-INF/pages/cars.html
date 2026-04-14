@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Список машин</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 60%;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #333;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        a {
+            margin-right: 15px;
+        }
+    </style>
+</head>
+<body>
+<h1>Список автомобилей</h1>
+
+<div>
+    <a href="/cars?count=2">Показать 2 машины</a>
+    <a href="/cars?count=3">Показать 3 машины</a>
+    <a href="/cars?count=5">Показать все</a>
+    <a href="/cars">Сбросить</a>
+    <a href="/">На главную</a>
+</div>
+
+<table>
+    <thead>
+    <tr>
+        <th>Марка</th>
+        <th>Модель</th>
+        <th>Год выпуска</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="car : ${cars}">
+        <td th:text="${car.brand}">BMW</td>
+        <td th:text="${car.model}">X5</td>
+        <td th:text="${car.year}">2020</td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
